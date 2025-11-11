@@ -1,0 +1,12 @@
+const express = require("express")
+const router = express.Router()
+const verifyJWT = require("../middleware/verifyJWT")
+const admin=require("../middleware/adminAble")
+const ProductController = require("../Controllers/ProductController")
+router.get("/", ProductController.getAllProducts)
+router.get("/:category", ProductController.getAllProductsByCategory)
+router.get("/id/:id", ProductController.getProductById)
+router.post("/",verifyJWT,admin, ProductController.createNewProduct)
+router.delete("/:_id",verifyJWT,admin, ProductController.deleteProduct)
+router.put("/",verifyJWT,admin, ProductController.updateProduct)
+module.exports = router

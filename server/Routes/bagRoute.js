@@ -1,0 +1,10 @@
+const express = require("express")
+const router = express.Router()
+const verifyJWT = require("../middleware/verifyJWT")
+const admin=require("../middleware/adminAble")
+const bagController = require("../Controllers/bagController")
+router.use(verifyJWT)
+router.get("/", bagController.getAllProductsByUser)
+router.post("/", bagController.addProduct)
+router.delete("/:_id", bagController.deleteProductFromBag)
+module.exports = router
